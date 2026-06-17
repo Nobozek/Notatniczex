@@ -1,0 +1,60 @@
+<Window x:Class="Notatniczex.MainWindow"
+		xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		Title="Notatnik" Height="600" Width="900" WindowStartupLocation="CenterScreen">
+
+	<DockPanel>
+
+		<!-- górne menu z podstawowymi operacjami na plikach -->
+		<Menu DockPanel.Dock="Top">
+			<MenuItem Header="_File">
+				<MenuItem Header="_New" Click="NewDocument_Click"/>
+				<MenuItem Header="_Open..." Click="OpenDocument_Click"/>
+				<MenuItem Header="_Save" Click="SaveDocument_Click"/>
+				<MenuItem Header="Save _As..." Click="SaveAs_Click"/>
+				<Separator/>
+				<MenuItem Header="Close" Click="Close_Click"/>
+			</MenuItem>
+		</Menu>
+
+		<!-- pasek narzędzi do formatowania tekstu -->
+		<ToolBar DockPanel.Dock="Top">
+
+			<ComboBox x:Name="FontsList" Width="160" SelectionChanged="FontFamily_SelectionChanged" ToolTip="Czcionka"/>
+
+			<ComboBox x:Name="FontSizeList" Width="60" SelectionChanged="FontSize_SelectionChanged" ToolTip="Rozmiar czcionki"/>
+
+			<Separator/>
+
+			<ToggleButton x:Name="Bold" Width="28" FontWeight="Bold" Content="B" Click="Bold_Click" ToolTip="Pogrubienie"/>
+
+			<ToggleButton x:Name="Italic" Width="28" FontStyle="Italic" Content="I" Click="Italic_Click" ToolTip="Kursywa"/>
+
+			<ToggleButton x:Name="Underline" Width="28" Content="U" Click="Underline_Click" ToolTip="Podkreślenie"/>
+
+			<Separator/>
+
+			<TextBlock Text="Kolor tekstu:" VerticalAlignment="Center" Margin="6,0,4,0"/>
+
+			<ComboBox x:Name="ForegroundColourList" Width="110" SelectionChanged="ForegroundColour_SelectionChanged" ToolTip="Kolor tekstu"/>
+
+		</ToolBar>
+
+		<!-- pasek statusu z informacją o aktualnym pliku -->
+		<StatusBar DockPanel.Dock="Bottom">
+			<StatusBarItem>
+				<TextBlock x:Name="LabelStatus" Text="Gotowy"/>
+			</StatusBarItem>
+		</StatusBar>
+
+		<!-- główny obszar do pisania notatek -->
+		<RichTextBox x:Name="TextEditor"
+					 AcceptsTab="True"
+					 FontFamily="Segoe UI"
+					 FontSize="14"
+					 VerticalScrollBarVisibility="Auto"
+					 SelectionChanged="TextSelectionChanged"/>
+
+	</DockPanel>
+
+</Window>
